@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="libros.js" type="module"></script>
+</head>
+<body>
+<main>
+    <h1>Biblioteca</h1>
+
+    <section class="panel" aria-labelledby="titulo-registro">
+        <h2 id="titulo-registro">Registrar libro</h2>
+        <form id="registro" novalidate>
+            <div class="campos">
+                <label>
+                    Título
+                    <input name="titulo" maxlength="150" required>
+                </label>
+                <label>
+                    Autor
+                    <input name="autor" maxlength="100" required>
+                </label>
+                <label>
+                    ISBN
+                    <input name="isbn" inputmode="numeric" maxlength="13" placeholder="13 dígitos" required>
+                </label>
+                <label>
+                    Stock
+                    <input name="stock" type="number" min="0" step="1" required>
+                </label>
+            </div>
+            <button type="submit" id="registrar">Registrar libro</button>
+            <p id="mensaje" role="status" hidden></p>
+        </form>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-catalogo">
+        <div class="cabecera-tabla">
+            <h2 id="titulo-catalogo">Catálogo de libros</h2>
+            <label>
+                Buscar
+                <input type="search" id="filtro" placeholder="Título, autor o ISBN" disabled>
+            </label>
+        </div>
+        <div class="tabla" role="region" aria-label="Catálogo de libros" tabindex="0">
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Título</th>
+                    <th scope="col">Autor</th>
+                    <th scope="col">ISBN</th>
+                    <th scope="col">Stock</th>
+                </tr>
+                </thead>
+                <tbody id="filas"></tbody>
+            </table>
+        </div>
+        <p id="estado" role="status">Cargando libros…</p>
+    </section>
+</main>
+</body>
+</html>
